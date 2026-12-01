@@ -1,0 +1,787 @@
+{
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "ad9fnql",
+    "namespace": "default",
+    "uid": "e0992bc7-13a9-4e03-ad48-b00a79bc615e",
+    "resourceVersion": "1796061512991982",
+    "generation": 15,
+    "creationTimestamp": "2026-11-29T08:51:26Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "1263203709386752"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "user:dg5qrx0ak9rlsd",
+      "grafana.app/saved-from-ui": "Grafana v13.3.2 (Homebrew)",
+      "grafana.app/updatedBy": "user:dg5qrx0ak9rlsd",
+      "grafana.app/updatedTimestamp": "2026-11-30T17:58:32Z"
+    }
+  },
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "datasource": {
+              "name": "-- Grafana --"
+            },
+            "spec": {}
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "editable": true,
+    "elements": {
+      "panel-1": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1,
+          "title": "Trafic réseau",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5qsicu53m68a"
+                      },
+                      "spec": {
+                        "queryText": "SELECT\n    timestamp AS time,\n    rx_bps / 1000000.0 AS \"RX Mbps\",\n    tx_bps / 1000000.0 AS \"TX Mbps\"\nFROM interface_metrics\nWHERE\n    timestamp >= 1795920687323 / 1000\n    AND timestamp <= 1795942287323 / 1000\n    AND interface_name = 'en0'\nORDER BY timestamp ASC;",
+                        "queryType": "time series",
+                        "rawQueryText": "SELECT\n    timestamp AS time,\n    rx_bps / 1000000.0 AS \"RX Mbps\",\n    tx_bps / 1000000.0 AS \"TX Mbps\"\nFROM interface_metrics\nWHERE\n    timestamp >= $__from / 1000\n    AND timestamp <= $__to / 1000\n    AND interface_name = '${interface}'\nORDER BY timestamp ASC;",
+                        "timeColumns": [
+                          "time",
+                          "ts"
+                        ]
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "Trafic par protocole",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5qsicu53m68a"
+                      },
+                      "spec": {
+                        "queryText": "SELECT\n    protocol AS metric,\n    SUM(bytes_volume) AS value\nFROM protocol_stats\nWHERE timestamp >= 1795920687323 / 1000\n  AND timestamp <= 1795942287323 / 1000\nGROUP BY protocol\nORDER BY value DESC;",
+                        "queryType": "table",
+                        "rawQueryText": "SELECT\n    protocol AS metric,\n    SUM(bytes_volume) AS value\nFROM protocol_stats\nWHERE timestamp >= $__from / 1000\n  AND timestamp <= $__to / 1000\nGROUP BY protocol\nORDER BY value DESC;",
+                        "timeColumns": [
+                          "time",
+                          "ts"
+                        ]
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "piechart",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "legend": {
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "pieType": "donut",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "sort": "desc",
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    }
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-3": {
+        "kind": "Panel",
+        "spec": {
+          "id": 3,
+          "title": "Latence et jitter par cible",
+          "description": "Évolution du RTT moyen et du jitter des sondes réseau",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5qsicu53m68a"
+                      },
+                      "spec": {
+                        "queryText": "\nSELECT\n    timestamp AS time,\n    target_host || ' - RTT' AS metric,\n    rtt_avg_ms AS value\nFROM probe_targets\nWHERE\n    timestamp >= $__from / 1000\n    AND timestamp <= $__to / 1000\n    AND target_host = '${target}'\n    AND rtt_avg_ms IS NOT NULL\n\nUNION ALL\n\nSELECT\n    timestamp AS time,\n    target_host || ' - Jitter' AS metric,\n    jitter_ms AS value\nFROM probe_targets\nWHERE\n    timestamp >= $__from / 1000\n    AND timestamp <= $__to / 1000\n    AND target_host = '${target}'\n    AND jitter_ms IS NOT NULL\n\nORDER BY time ASC;\n",
+                        "queryType": "time series",
+                        "rawQueryText": "\nSELECT\n    timestamp AS time,\n    target_host || ' - RTT' AS metric,\n    rtt_avg_ms AS value\nFROM probe_targets\nWHERE\n    timestamp >= $__from / 1000\n    AND timestamp <= $__to / 1000\n    AND target_host = '${target}'\n    AND rtt_avg_ms IS NOT NULL\n\nUNION ALL\n\nSELECT\n    timestamp AS time,\n    target_host || ' - Jitter' AS metric,\n    jitter_ms AS value\nFROM probe_targets\nWHERE\n    timestamp >= $__from / 1000\n    AND timestamp <= $__to / 1000\n    AND target_host = '${target}'\n    AND jitter_ms IS NOT NULL\n\nORDER BY time ASC;\n",
+                        "timeColumns": [
+                          "time",
+                          "ts"
+                        ]
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "timeseries",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 0,
+                    "gradientMode": "none",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "linear",
+                    "lineWidth": 1,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "auto",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-4": {
+        "kind": "Panel",
+        "spec": {
+          "id": 4,
+          "title": "Disponibilité globale",
+          "description": "Pourcentage de cibles réseau actuellement accessibles.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5qsicu53m68a"
+                      },
+                      "spec": {
+                        "queryText": "\nWITH latest AS (\n    SELECT\n        target_host,\n        status,\n        ROW_NUMBER() OVER (\n            PARTITION BY target_host\n            ORDER BY timestamp DESC\n        ) AS rn\n    FROM probe_targets\n    WHERE timestamp >= $__from / 1000\n      AND timestamp <= $__to / 1000\n)\nSELECT\n    ROUND(\n        100.0 * SUM(\n            CASE WHEN status = 'UP' THEN 1 ELSE 0 END\n        ) / NULLIF(COUNT(*), 0),\n        2\n    ) AS \"Disponibilité (%)\"\nFROM latest\nWHERE rn = 1;\n",
+                        "queryType": "table",
+                        "rawQueryText": "\nWITH latest AS (\n    SELECT\n        target_host,\n        status,\n        ROW_NUMBER() OVER (\n            PARTITION BY target_host\n            ORDER BY timestamp DESC\n        ) AS rn\n    FROM probe_targets\n    WHERE timestamp >= $__from / 1000\n      AND timestamp <= $__to / 1000\n)\nSELECT\n    ROUND(\n        100.0 * SUM(\n            CASE WHEN status = 'UP' THEN 1 ELSE 0 END\n        ) / NULLIF(COUNT(*), 0),\n        2\n    ) AS \"Disponibilité (%)\"\nFROM latest\nWHERE rn = 1;\n",
+                        "timeColumns": [
+                          "time",
+                          "ts"
+                        ]
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "decimals": 2,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "red"
+                      },
+                      {
+                        "value": 90,
+                        "color": "orange"
+                      },
+                      {
+                        "value": 99,
+                        "color": "green"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-5": {
+        "kind": "Panel",
+        "spec": {
+          "id": 5,
+          "title": "Pertes de paquets",
+          "description": "Pourcentage de paquets perdus sur la cible surveillée.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5qsicu53m68a"
+                      },
+                      "spec": {
+                        "queryText": "WITH latest AS (\n    SELECT\n        target_host,\n        packet_loss_pct,\n        ROW_NUMBER() OVER (\n            PARTITION BY target_host\n            ORDER BY timestamp DESC\n        ) AS rn\n    FROM probe_targets\n    WHERE timestamp >= 1795920687323 / 1000\n      AND timestamp <= 1795942287323 / 1000\n      AND target_host = '1.1.1.1'\n)\nSELECT\n    packet_loss_pct AS \"Pertes de paquets (%)\"\nFROM latest\nWHERE rn = 1;",
+                        "queryType": "table",
+                        "rawQueryText": "WITH latest AS (\n    SELECT\n        target_host,\n        packet_loss_pct,\n        ROW_NUMBER() OVER (\n            PARTITION BY target_host\n            ORDER BY timestamp DESC\n        ) AS rn\n    FROM probe_targets\n    WHERE timestamp >= $__from / 1000\n      AND timestamp <= $__to / 1000\n      AND target_host = '${target}'\n)\nSELECT\n    packet_loss_pct AS \"Pertes de paquets (%)\"\nFROM latest\nWHERE rn = 1;",
+                        "timeColumns": [
+                          "time",
+                          "ts"
+                        ]
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "decimals": 2,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 1,
+                        "color": "orange"
+                      },
+                      {
+                        "value": 10,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-6": {
+        "kind": "Panel",
+        "spec": {
+          "id": 6,
+          "title": "Alertes actives",
+          "description": "Nombre d'alertes réseau actuellement non résolues.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5qsicu53m68a"
+                      },
+                      "spec": {
+                        "queryText": "SELECT\n    COUNT(*) AS \"Alertes actives\"\nFROM network_alerts\nWHERE resolved = 0;\n",
+                        "queryType": "table",
+                        "rawQueryText": "SELECT\n    COUNT(*) AS \"Alertes actives\"\nFROM network_alerts\nWHERE resolved = 0;\n",
+                        "timeColumns": [
+                          "time",
+                          "ts"
+                        ]
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "decimals": 0,
+                  "min": 0,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 1,
+                        "color": "#EAB839"
+                      },
+                      {
+                        "value": 5,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "kind": "AutoGridLayout",
+      "spec": {
+        "maxColumnCount": 3,
+        "columnWidthMode": "standard",
+        "rowHeightMode": "standard",
+        "items": [
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-1"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-2"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-3"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-4"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-5"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-6"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "2026-11-29T05:51:27.323Z",
+      "to": "2026-11-29T11:51:27.323Z",
+      "autoRefresh": "",
+      "autoRefreshIntervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "NetPulse - Supervision réseau",
+    "variables": [
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "interface",
+          "current": {
+            "text": "en0",
+            "value": "en0"
+          },
+          "label": "Interface réseau",
+          "hide": "dontHide",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "query": {
+            "kind": "DataQuery",
+            "group": "frser-sqlite-datasource",
+            "version": "v0",
+            "datasource": {
+              "name": "fg5qsicu53m68a"
+            },
+            "spec": {
+              "__legacyStringValue": "SELECT DISTINCT interface_name\nFROM interface_metrics\nORDER BY interface_name;"
+            }
+          },
+          "regex": "",
+          "regexApplyTo": "value",
+          "sort": "disabled",
+          "definition": "SELECT DISTINCT interface_name\nFROM interface_metrics\nORDER BY interface_name;",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": true
+        }
+      },
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "target",
+          "current": {
+            "text": "1.1.1.1",
+            "value": "1.1.1.1"
+          },
+          "label": "Cible surveillée",
+          "hide": "dontHide",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "description": "",
+          "query": {
+            "kind": "DataQuery",
+            "group": "frser-sqlite-datasource",
+            "version": "v0",
+            "datasource": {
+              "name": "fg5qsicu53m68a"
+            },
+            "spec": {
+              "__legacyStringValue": "SELECT DISTINCT target_host\nFROM probe_targets\nORDER BY target_host;"
+            }
+          },
+          "regex": "",
+          "regexApplyTo": "value",
+          "sort": "disabled",
+          "definition": "SELECT DISTINCT target_host\nFROM probe_targets\nORDER BY target_host;",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": true
+        }
+      }
+    ],
+    "preferences": {
+      "layout": {
+        "kind": "AutoGridLayout",
+        "spec": {
+          "maxColumnCount": 3,
+          "columnWidthMode": "standard",
+          "rowHeightMode": "standard",
+          "items": []
+        }
+      }
+    }
+  }
+}

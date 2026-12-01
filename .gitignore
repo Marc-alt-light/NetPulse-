@@ -1,0 +1,26 @@
+
+# Environnement Python
+.venv/
+
+# Fichiers Python temporaires
+__pycache__/
+*.py[cod]
+
+# Configuration locale
+.env
+
+# Base de données
+*.db
+*.sqlite3
+
+# Journaux
+app.log
+app.log.*
+
+# Tests
+.pytest_cache/
+
+# macOS
+.DS_Store
+# Données locales NetPulse
+data/
